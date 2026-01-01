@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <title>BabiBNB - Page d'accueil</title>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="img/logo-babibnb.png" alt="BabiBNB Logo" class="h-20">
+            </div>
+            <div class="text-center flex-1">
+                <p class="text-gray-700 text-lg">Votre compagnon pour trouver l'hébergement idéal</p>
+                <p class="text-gray-600">Nombre d'offres : <span id="offersCount" class="bg-blue-500 text-white px-3 py-1 rounded-full font-bold">0</span></p>
+            </div>
+            <a href="publication.html" class="bg-blue-500 text-white px-6 py-2 rounded-lg font-semibold hover:bg-blue-600 transition">
+                Publier une offre
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 py-12">
+        <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">LISTE DES OFFRES DISPONIBLES</h2>
+        
+        <!-- Properties Grid -->
+        <div id="propertiesContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Les propriétés seront générées par JavaScript -->
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white text-gray-800 text-center py-6 mt-12 border-t border-gray-200">
+        <p>© 2026 BabiBNB. Tous droits réservés.</p>
+    </footer>
+
+    <script src="js/property.js"></script>
+</body>
+</html>
