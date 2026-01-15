@@ -1,4 +1,3 @@
-// Données par défaut de propriétés
 const defaultProperties = [
     {
         id: 1,
@@ -32,33 +31,31 @@ const defaultProperties = [
     }
 ];
 
-/**
- * Initialise le localStorage avec les propriétés par défaut si vide
- */
+
+// Initialise le localStorage avec les propriétés par défaut si vide
+
 function initializeProperties() {
     if (!localStorage.getItem("properties")) {
         localStorage.setItem("properties", JSON.stringify(defaultProperties));
     }
 }
 
-/**
- * Récupère toutes les propriétés du localStorage
- */
+
+ // Récupère toutes les propriétés du localStorage
+ 
 function getProperties() {
     const properties = localStorage.getItem("properties");
     return properties ? JSON.parse(properties) : [];
 }
 
-/**
- * Sauvegarde les propriétés dans localStorage
- */
+
+// Sauvegarde les propriétés dans localStorage
 function saveProperties(properties) {
     localStorage.setItem("properties", JSON.stringify(properties));
 }
 
-/**
- * Ajoute une nouvelle propriété
- */
+
+
 function addProperty(property) {
     const properties = getProperties();
     // Génère un ID unique
@@ -68,9 +65,8 @@ function addProperty(property) {
     return property;
 }
 
-/**
- * Met à jour une propriété existante
- */
+// Met à jour une proprieteexistante
+ 
 function updateProperty(id, updatedData) {
     const properties = getProperties();
     const index = properties.findIndex(p => p.id === id);
@@ -82,26 +78,25 @@ function updateProperty(id, updatedData) {
     return null;
 }
 
-/**
- * Supprime une propriété
- */
+
+ // Supprime une propriete
 function deleteProperty(id) {
     let properties = getProperties();
     properties = properties.filter(p => p.id !== id);
     saveProperties(properties);
 }
 
-/**
- * Récupère une propriété par son ID
- */
+
+ // Récupère une propriété par son ID
+ 
 function getPropertyById(id) {
     const properties = getProperties();
     return properties.find(p => p.id === id);
 }
 
-/**
- * Met à jour le compteur d'offres sur la page
- */
+
+ // Met à jour le compteur d'offres sur la page
+ 
 function updateOffersCount() {
     const count = getProperties().length;
     const counters = document.querySelectorAll("#offersCount");
@@ -110,9 +105,8 @@ function updateOffersCount() {
     });
 }
 
-/**
- * Affiche les propriétés sur la page d'accueil
- */
+
+ //Affiche les propriétés sur la page principale
 function displayPropertiesOnHome() {
     const container = document.querySelector("#propertiesContainer");
     if (!container) return;
@@ -147,9 +141,9 @@ function displayPropertiesOnHome() {
     updateOffersCount();
 }
 
-/**
- * Affiche les propriétés dans la barre latérale
- */
+
+// Affiche les propriétés dans la barre latérale
+ 
 function displayPropertiesInSidebar() {
     const sidebar = document.querySelector("#sidebarProperties");
     if (!sidebar) return;
@@ -179,17 +173,15 @@ function displayPropertiesInSidebar() {
     updateOffersCount();
 }
 
-/**
- * Redirige vers la page de modification
- */
+// Redirige vers la page de modification
+ 
 function editProperty(id) {
     sessionStorage.setItem("editPropertyId", id);
     window.location.href = "modification.html";
 }
 
-/**
- * Supprime une propriété avec confirmation
- */
+
+ //Supprime une propriété avec confirmation
 function deletePropertyWithConfirmation(id) {
     const property = getPropertyById(id);
     if (!property) return;
@@ -211,15 +203,14 @@ function deletePropertyWithConfirmation(id) {
                 'La propriété a été supprimée.',
                 'success'
             );
-            // Recharger la page actuelle
             location.reload();
         }
     });
 }
 
-/**
- * Valide un formulaire et retourne les erreurs
- */
+
+// Valide un formulaire et retourne les erreurs
+ 
 function validatePropertyForm(formData) {
     const errors = {};
 
@@ -248,9 +239,9 @@ function validatePropertyForm(formData) {
     return errors;
 }
 
-/**
- * Affiche les erreurs de validation sur le formulaire
- */
+
+// Affiche les erreurs de validation sur le formulaire
+
 function displayFormErrors(errors) {
     // Réinitialise tous les messages d'erreur
     document.querySelectorAll("[id$='Error']").forEach(el => {
@@ -266,9 +257,9 @@ function displayFormErrors(errors) {
     });
 }
 
-/**
- * Initialise la page
- */
+
+ //Initialise la page
+ 
 document.addEventListener("DOMContentLoaded", function() {
     initializeProperties();
     displayPropertiesOnHome();

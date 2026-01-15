@@ -1,4 +1,4 @@
-// Gère la page de publication d'une nouvelle offre
+//nouvelle offre
 document.addEventListener("DOMContentLoaded", function() {
     const form = document.querySelector("#publicationForm");
     
@@ -6,7 +6,6 @@ document.addEventListener("DOMContentLoaded", function() {
         form.addEventListener("submit", function(event) {
             event.preventDefault();
 
-            // Récupère les valeurs du formulaire
             const formData = {
                 propertyType: document.querySelector("#propertyType").value,
                 title: document.querySelector("#title").value,
@@ -17,7 +16,7 @@ document.addEventListener("DOMContentLoaded", function() {
                 location: document.querySelector("#location").value
             };
 
-            // Valide le formulaire
+            //Valide le formulair
             const errors = validatePropertyForm(formData);
 
             if (Object.keys(errors).length > 0) {
@@ -25,10 +24,10 @@ document.addEventListener("DOMContentLoaded", function() {
                 return;
             }
 
-            // Ajoute la nouvelle propriété
+            //nouvelle propriété
             addProperty(formData);
 
-            // Affiche un message de succès
+            //message succès
             Swal.fire({
                 title: "Très bien!",
                 text: "Offre publiée avec succès",

@@ -1,6 +1,5 @@
-// Gère la page de modification d'une offre existante
+//nouvelle modification
 document.addEventListener("DOMContentLoaded", function() {
-    // Récupère l'ID de la propriété à modifier depuis sessionStorage
     const propertyId = parseInt(sessionStorage.getItem("editPropertyId"));
     
     if (!propertyId) {
